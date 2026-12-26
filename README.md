@@ -1,48 +1,38 @@
-# 🦷 Ortodonti Hasta Takip Sistemi - Java Swing Application
+# 🦷 Ortodonti Hasta Takip Sistemi
 
-Ortodonti Hasta Takip Sistemi, kliniklerde hasta kayıtlarını, tedavi süreçlerini, randevuları ve tedavi öncesi/sonrası fotoğraflarını dijital ortamda yönetmek amacıyla Java Swing ve MySQL kullanılarak geliştirilmiş bir masaüstü otomasyon sistemidir.
-
----
+Ortodonti Hasta Takip Sistemi; hasta kayıtlarını, tedavi detaylarını, randevuları ve plak/fotoğraf takibini yönetmek amacıyla **Java Swing** ve **MySQL (JDBC)** kullanılarak geliştirilmiş masaüstü uygulamasıdır.
 
 ## 📌 Özellikler ve Modüller
+- **Giriş & Ana Panel:** `GİRİŞEKRANI`, `ANAPANEL` (mevcut akış korunmuştur)
+- **Hasta Yönetimi:** `HastaEkle`, `HASTALİSTELE`, `HASTADETAYI`
+- **Randevu Yönetimi:** `RANDEVUYÖNETİMİ` (randevu oluşturma ve takip)
+- **Görsel Takip:** `FOTOĞRAFTAKİBİ` (dosya seçici ile oturum/tablo bazlı önizleme ve plak no kaydı)
+- **Bağlantı & Test:** `DBConnection.java`, `TestConnection.java`
 
-- **Gelişmiş Hasta Yönetimi:** Hasta ekleme, güncelleme, silme ve detaylı arama/listeleme.
-- **Randevu Yönetim Modülü:** Hastalara özel kontrol ve tedavi randevusu oluşturma ve takip etme.
-- **Görsel / Fotoğraf Takip:** Tedavi sürecindeki gelişim görsellerini (öncesi/sonrası) kayıt altında tutma.
-- **Detaylı Tedavi Kartı:** Seçilen hastanın geçmiş randevularını, plak takibini ve tedavi durumunu tek ekranda inceleme.
-- **Yetkili Giriş Sistemi:** Güvenli oturum açma ve rol bazlı arayüz erişimi.
-- **Veritabanı Altyapısı:** JDBC araçlarıyla güvenli ve hızlı MySQL entegrasyonu.
+## 🔒 Veritabanı ve Kod İyileştirmeleri
+- SQL Injection riskine karşı JDBC sorgularında **`PreparedStatement`** kullanımı.
+- `randevular` tablosundaki not alanı ile uyumlu **`notlar`** sütunu üzerinden `INSERT` akışı.
+- MySQL `DATE` alanları için **`YYYY-MM-DD`** tarih formatı uyumu.
+- Gereksiz `PreparedStatement.java` sınıfı repodan kaldırıldı.
 
----
-
-## 🛠️ Teknolojiler ve Kütüphaneler
-
+## 🛠️ Teknolojiler
 - **Dil:** Java (JDK)
-- **Arayüz:** Java Swing (NetBeans GUI Builder)
+- **Arayüz:** Java Swing (Apache NetBeans GUI Builder — `.java` ve `.form` dosyaları)
 - **Veritabanı:** MySQL
 - **Sürücü:** MySQL Connector/J (`mysql-connector-j-9.6.0.jar`)
-- **IDE:** Apache NetBeans
-
----
 
 ## 📂 Proje Yapısı
-Ortodonti Hasta Takip Sistemi/
+```text
+OrtodontiHastaTakipSistemi/
 ├── src/
 │   └── ortodonti/hasta/takip/sistemi/
-│       ├── G EKRANI.java        # Kullanıcı giriş ekranı
-│       ├── ANAPANEL.java        # Ana yönetim paneli
-│       ├── HastaEkle.java       # Yeni hasta kayıt modülü
-│       ├── HASTAL STELE.java    # Kayıtlı hasta listeleme ekranı
-│       ├── HASTADETAYI.java     # Hasta detay ve tedavi kartı
-│       ├── RANDEVUY .java       # Randevu planlama ve takip modülü
-│       ├── FOTO RAFTAK .java    # Tedavi fotoğraf takip ekranı
-│       └── DBConnection.java    # Veritabanı bağlantı sınıfı
+│       ├── ANAPANEL.java / .form
+│       ├── DBConnection.java
+│       ├── FOTOĞRAFTAKİBİ.java / .form
+│       ├── GİRİŞEKRANI.java / .form
+│       ├── HASTADETAYI.java / .form
+│       ├── HASTALİSTELE.java / .form
+│       ├── HastaEkle.java / .form
+│       ├── RANDEVUYÖNETİMİ.java / .form
+│       └── TestConnection.java
 └── build.xml
-
-
----
-
-## 👤 Geliştirici
-
-- **Fatma Akdağ** - Software Engineering Student @ İstanbul Gelişim Üniversitesi
-- **GitHub:** [@FatmaAkdag](https://github.com/FatmaAkdag)
