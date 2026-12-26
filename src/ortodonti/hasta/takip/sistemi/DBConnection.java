@@ -1,31 +1,20 @@
 package ortodonti.hasta.takip.sistemi;
 
+
 import java.sql.Connection;
 import java.sql.DriverManager;
-
+import java.sql.SQLException;
+    
 public class DBConnection {
 
-    public static Connection getConnection() {
+   private static final String URL =
+            System.getenv().getOrDefault("DB_URL", "jdbc:mysql://localhost:3306/ortodonti_db");
+    private static final String USER =
+            System.getenv().getOrDefault("DB_USER", "root");
+    private static final String PASSWORD =
+            System.getenv().getOrDefault("DB_PASSWORD", "");
 
-        try {
-
-            Connection con = DriverManager.getConnection(
-                    "jdbc:mysql://localhost:3306/ortodonti_db",
-                    "root",
-                    ""
-            );
-
-            return con;
-
-        } catch (Exception e) {
-
-            System.out.println("Bağlantı Hatası: " + e);
-
-            return null;
-        }
-    }
-
-    static com.sun.jdi.connect.spi.Connection baglantiAl() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public static Connection getConnection() throws SQLException {
+        return DriverManager.getConnection(URL, USER, PASSWORD);
     }
 }
